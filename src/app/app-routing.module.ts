@@ -5,14 +5,15 @@ import { RegisterComponent } from './components/register/register.component';
 import { LoginComponent } from './components/login/login.component';
 import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 import { AboutComponent } from './components/about/about.component';
-import { UserHomeComponent } from './components/user-home/user-home.component';
+// import { UserHomeComponent } from './modules/user/user-home/user-home.component';
 import { AdminHomeComponent } from './components/admin-home/admin-home.component';
 import { UpdateDoctorComponent } from './components/update-doctor/update-doctor.component';
 import { DeleteDoctorComponent } from './components/delete-doctor/delete-doctor.component';
-import { BookAppointmentComponent } from './components/book-appointment/book-appointment.component';
-import { AddPatientComponent } from './components/add-patient/add-patient.component';
+// import { BookAppointmentComponent } from './components/book-appointment/book-appointment.component';
+// import { AddPatientComponent } from './components/add-patient/add-patient.component';
 import { ForgetPasswordComponent } from './components/forget-password/forget-password.component';
 import { ViewAppointmentComponent } from './components/view-appointment/view-appointment.component';
+import { UserHomeComponent } from './modules/user/user-home/user-home.component';
 
 const routes: Routes = [
   {
@@ -36,16 +37,20 @@ const routes: Routes = [
     component:AboutComponent
   },{
     path:"user/:username",
-    component:UserHomeComponent
-  },{
-    path:"user/:username/:action",
-    component:UserHomeComponent
-  },{
-    path:"user/:username/fix/:id",
-    component:AddPatientComponent
-  },{
-    path:"user/:username/:action/:specialization",
-    component:UserHomeComponent
+    component: UserHomeComponent,
+    loadChildren: () => import('./modules/user/user.module').then((m => m.UserModule))
+  // },{
+  //   path:"admin",
+  //   loadChildren: () => import('./modules/admin/admin.module').then((m => m.AdminModule))
+  // },{
+  //   path:"user/:username/:action",
+  //   component:UserHomeComponent
+  // },{
+  //   path:"user/:username/fix/:id",
+  //   component:AddPatientComponent
+  // },{
+  //   path:"user/:username/:action/:specialization",
+  //   component:UserHomeComponent
   },{
     path:"admin/:username",
     component:AdminHomeComponent

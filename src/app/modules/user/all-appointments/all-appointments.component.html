@@ -17,13 +17,13 @@
         <tbody>
           <tr *ngFor="let appointment of myAppointments">
             <td style="text-align: center;">{{appointment.id}}</td>
-            <td>{{appointment.name}}</td>
+            <td>{{appointment.patientName}}</td>
             <td>{{appointment.gender}}</td>
             <td>{{appointment.age}}</td>
             <td>{{appointment.appointmentDate}}</td>
             <td>{{appointment.doctorId}}</td>
             <td>{{appointment.status}}</td>
-            <td *ngIf="appointment.status=='open';else other" style="text-align: center;"><a routerLink="/user/{{username}}"title="click to cancel" (click)="status(appointment.id)"><i class="fa-solid fa-rectangle-xmark" style="font-size: 25px;"></i></a></td>
+            <td *ngIf="appointment.status=='BOOKED';else other" style="text-align: center;"><a routerLink="/user/{{username}}"title="click to cancel" (click)="status(appointment.id)"><i class="fa-solid fa-rectangle-xmark" style="font-size: 25px;"></i></a></td>
             <ng-template #other style="text-align: center;"><td style="text-align: center;">N/A</td></ng-template>
           </tr>
         </tbody>

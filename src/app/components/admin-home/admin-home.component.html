@@ -2,15 +2,15 @@
     <div style="background-color: white;">
       <ul class="nav justify-content-end ">
         <li class="nav-item ">
-          <a class="nav-link " href="/admin/{{username}}"><h2 class="name">Welcome {{username|titlecase}}</h2></a>
+          <a class="nav-link " routerLink="/admin/{{username}}"><h2 class="name">Welcome {{username|titlecase}}</h2></a>
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Doctor
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <a class="dropdown-item hoverDoctor" href="/admin/{{username}}/add_doctor">Add doctor</a>
-            <a class="dropdown-item hoverDoctor" href="/admin/{{username}}/view_doctor">View doctors</a>           
+            <a class="dropdown-item hoverDoctor" routerLink="/admin/{{username}}/add_doctor">Add doctor</a>
+            <a class="dropdown-item hoverDoctor" routerLink="/admin/{{username}}/view_doctor">View doctors</a>           
           </div>
         </li>
         <li class="nav-item dropdown">
@@ -18,8 +18,8 @@
             Appointment
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <a class="dropdown-item hoverAppointment" href="/admin/{{username}}/view_appointment">View appoinments</a>
-            <a class="dropdown-item hoverAppointment" href="/admin/{{username}}/check_appointment">Check appointment</a>          
+            <a class="dropdown-item hoverAppointment" routerLink="/admin/{{username}}/view_appointment">View appoinments</a>
+            <a class="dropdown-item hoverAppointment" routerLink="/admin/{{username}}/check_appointment">Check appointment</a>          
           </div>
         </li>
         <li class="nav-item dropdown" *ngIf="action=='view_appointment'">
@@ -27,10 +27,10 @@
             Appointments by date
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown" >
-            <a class="dropdown-item hoverFilter" href="/admin/{{username}}/view_appointment/today">Today</a>
-            <a class="dropdown-item hoverFilter" href="/admin/{{username}}/view_appointment/tomorrow">Tomorrow</a>
-            <a class="dropdown-item hoverFilter" href="/admin/{{username}}/view_appointment/yesterday">Yesterday</a>
-            <a class="dropdown-item hoverFilter" href="/admin/{{username}}/view_appointment/custom">Custom</a>
+            <a class="dropdown-item hoverFilter" routerLink="/admin/{{username}}/view_appointment/today">Today</a>
+            <a class="dropdown-item hoverFilter" routerLink="/admin/{{username}}/view_appointment/tomorrow">Tomorrow</a>
+            <a class="dropdown-item hoverFilter" routerLink="/admin/{{username}}/view_appointment/yesterday">Yesterday</a>
+            <a class="dropdown-item hoverFilter" routerLink="/admin/{{username}}/view_appointment/custom">Custom</a>
           </div>
         </li>
         <li class="nav-item dropdown" *ngIf="username=='admin'">
@@ -38,8 +38,8 @@
             Admin
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <a class="dropdown-item hoverAdmin" href="/admin/{{username}}/add_admin">Add admin</a>
-            <a class="dropdown-item hoverAdmin" href="/admin/{{username}}/delete_admin">Delete admin</a>           
+            <a class="dropdown-item hoverAdmin" routerLink="/admin/{{username}}/add_admin">Add admin</a>
+            <a class="dropdown-item hoverAdmin" routerLink="/admin/{{username}}/delete_admin">Delete admin</a>           
           </div>
         </li>
         <li class="nav-item dropdown" >
@@ -47,8 +47,8 @@
             Others
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdown" >
-            <a class="dropdown-item hoverPrimary" href="/admin/{{username}}/change">Change password</a>
-            <a class="dropdown-item hoverDanger"  href="/">Logout</a>         
+            <a class="dropdown-item hoverPrimary" routerLink="/admin/{{username}}/change">Change password</a>
+            <a class="dropdown-item hoverDanger"  routerLink="/">Logout</a>         
           </div>
         </li>
       </ul>  
@@ -63,13 +63,14 @@
         </ng-template>
       </ngb-carousel> 
     </div>
-    <app-add-doctor *ngIf="action=='add_doctor'"></app-add-doctor>
+    <router-outlet></router-outlet>
+    <!-- <app-add-doctor *ngIf="action=='add_doctor'"></app-add-doctor>
     <app-view-doctor *ngIf="action=='view_doctor'"></app-view-doctor>
     <app-view-appointment *ngIf="action=='view_appointment'"></app-view-appointment>
     <app-check-appointment *ngIf="action=='check_appointment'"></app-check-appointment>
     <app-delete-admin *ngIf="action=='delete_admin'"></app-delete-admin>
     <app-add-admin *ngIf="action=='add_admin'"></app-add-admin>
-    <app-admin-password-change *ngIf="action=='change'"></app-admin-password-change>
+    <app-admin-password-change *ngIf="action=='change'"></app-admin-password-change> -->
   </body>
 
 	

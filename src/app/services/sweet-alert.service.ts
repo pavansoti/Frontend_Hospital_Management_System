@@ -20,6 +20,9 @@ export class SweetAlertService {
       title: title,
       text: message,
       icon: 'error',
+      timer: 3000,
+      showConfirmButton: false,
+      timerProgressBar: true
     });
   }
   showInfo(title: string, message: string) {
@@ -27,6 +30,9 @@ export class SweetAlertService {
       title: title,
       text: message,
       icon: 'info',
+      timer: 3000,
+      showConfirmButton: false,
+      timerProgressBar: true
     });
   }
   

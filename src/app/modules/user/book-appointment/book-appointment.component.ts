@@ -16,8 +16,8 @@ export class BookAppointmentComponent {
     
   }
   ngOnInit(){
+    this.username = this._route.parent?.snapshot.paramMap.get('username');
     this._route.paramMap.subscribe(param=>{
-      this.username=param.get('username')
       this.specialization=param.get('specialization')
       if(this.specialization){
         this._doctorService.viewsSpecializaions(this.specialization).subscribe(res=>this.doctors=res)
