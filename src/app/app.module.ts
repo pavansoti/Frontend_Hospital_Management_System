@@ -10,11 +10,11 @@ import { LoginComponent } from './components/login/login.component';
 import { PageNotFoundComponent } from './components/page-not-found/page-not-found.component';
 import { AboutComponent } from './components/about/about.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import {HttpClientModule} from '@angular/common/http';
+import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import { AdminHomeComponent } from './components/admin-home/admin-home.component';
-import { UserHomeComponent } from './components/user-home/user-home.component';
-import { AllAppointmentsComponent } from './components/all-appointments/all-appointments.component';
-import { BookAppointmentComponent } from './components/book-appointment/book-appointment.component';
+// import { UserHomeComponent } from './modules/user/user-home/user-home.component';
+// import { AllAppointmentsComponent } from './components/all-appointments/all-appointments.component';
+// import { BookAppointmentComponent } from './components/book-appointment/book-appointment.component';
 import { FeedbackComponent } from './components/feedback/feedback.component';
 import { ChangePasswordComponent } from './components/change-password/change-password.component';
 import { AddDoctorComponent } from './components/add-doctor/add-doctor.component';
@@ -24,11 +24,13 @@ import { CheckAppointmentComponent } from './components/check-appointment/check-
 import { AddAdminComponent } from './components/add-admin/add-admin.component';
 import { UpdateDoctorComponent } from './components/update-doctor/update-doctor.component';
 import { DeleteDoctorComponent } from './components/delete-doctor/delete-doctor.component';
-import { AddPatientComponent } from './components/add-patient/add-patient.component';
+// import { AddPatientComponent } from './components/add-patient/add-patient.component';
 import { AdminPasswordChangeComponent } from './components/admin-password-change/admin-password-change.component';
 import { NgbCarouselModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ForgetPasswordComponent } from './components/forget-password/forget-password.component';
 import { DeleteAdminComponent } from './components/delete-admin/delete-admin.component';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { CommonModule } from '@angular/common';
 
 
 @NgModule({
@@ -40,9 +42,9 @@ import { DeleteAdminComponent } from './components/delete-admin/delete-admin.com
     PageNotFoundComponent,
     AboutComponent,
     AdminHomeComponent,
-    UserHomeComponent,
-    AllAppointmentsComponent,
-    BookAppointmentComponent,
+    // UserHomeComponent,
+    // AllAppointmentsComponent,
+    // BookAppointmentComponent,
     FeedbackComponent,
     ChangePasswordComponent,
     AddDoctorComponent,
@@ -52,7 +54,7 @@ import { DeleteAdminComponent } from './components/delete-admin/delete-admin.com
     AddAdminComponent,
     UpdateDoctorComponent,
     DeleteDoctorComponent,
-    AddPatientComponent,
+    // AddPatientComponent,
     AdminPasswordChangeComponent,
     ForgetPasswordComponent,
     DeleteAdminComponent,
@@ -68,9 +70,14 @@ import { DeleteAdminComponent } from './components/delete-admin/delete-admin.com
     ReactiveFormsModule,
     NgbModule,
     NgbCarouselModule
-    
   ],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

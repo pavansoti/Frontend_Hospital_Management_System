@@ -18,13 +18,13 @@ export class FeedbackComponent {
   constructor(private _router:Router,private _sweetAlert:SweetAlertService,private _route:ActivatedRoute,private _userService:UserService,private _formBuilder:FormBuilder){}
 
   ngOnInit(){
-    this._route.paramMap.subscribe(param=>{
-      this.username=param.get('username')
-    })
+    this.username = this._route.snapshot?.parent.paramMap.get('username')
     this._userService.view(this.username).subscribe(res=>{
-      if(res==null)
+      if(res==null){
         this._sweetAlert.showInfo('Error','Retry again')
-      else this.email=res.email
+      } else {
+        this.email = res.email;
+      }
     })
 
     this.feedbackForm=this._formBuilder.group({
@@ -36,22 +36,21 @@ export class FeedbackComponent {
     })
   }
 
- async submit(){
-   if(this.feedbackForm.valid){
-    emailjs.init('7u8rtPDoPERkqWvyj')
-    //email
-    let res=await emailjs.send("service_5eufwoc","template_f503xxn",{
-      subject: this.feedbackForm.value.subject,
-      type: this.feedbackForm.value.type,
-      description: this.feedbackForm.value.description,
-      email: this.email,
-      username: this.username,
-      });
-      this._sweetAlert.showSuccess('Success','Feedback sent')
-      this._router.navigateByUrl('/user/'+this.username)
-   }else{
-    this._sweetAlert.showFailed('Failed','Invalid form')
-   }
+  async submit(){
+    if(this.feedbackForm.valid){
+        emailjs.init('7u8rtPDoPERkqWvyj')
+        let res=await emailjs.send("service_9olj7ub","template_f503xxn",{
+          subject: this.feedbackForm.value.subject,
+          type: this.feedbackForm.value.type,
+          description: this.feedbackForm.value.description,
+          email: this.email,
+          username: this.username,
+        });
+        this._sweetAlert.showSuccess('Success','Feedback sent')
+        this._router.navigateByUrl('/user/'+this.username)
+    }else{
+      this._sweetAlert.showFailed('Failed','Invalid form')
+    }
   }
 
   get type(){

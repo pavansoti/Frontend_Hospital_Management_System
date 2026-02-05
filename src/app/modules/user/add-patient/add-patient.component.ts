@@ -24,9 +24,9 @@ export class AddPatientComponent {
       "appointmentDate":[]
     })
   }
-  ngOnInit(){
+  ngOnInit(){ 
+    this.username = this._route.parent?.snapshot.paramMap.get('username');
     this._route.paramMap.subscribe(param=>{
-      this.username=param.get('username')
       this.id=param.get('id')
     })
   }
@@ -40,15 +40,15 @@ export class AddPatientComponent {
       let address=this.patientForm.get('address').value
       let appointmentDate=this.patientForm.get('appointmentDate').value
       let patient={
-        "doctorId":this.id,
-        "username":this.username,
-        "name":name,
+        "doctorId": this.id,
+        "username": this.username,
+        "patientName":name,
         "gender":gender,
         "age":age,
         "mobile":mobile,
         "address":address,
         "appointmentDate":appointmentDate,
-        "status":"open"
+        "status":"BOOKED"
       }
       this._appointmentService.insert(patient).subscribe(res=>{
         if(res){
@@ -60,6 +60,7 @@ export class AddPatientComponent {
         }
       })
     }else{
+      this.patientForm.markAllAsTouched();
       this._sweetAlert.showFailed('Failed','Invalid form')
     }
   }

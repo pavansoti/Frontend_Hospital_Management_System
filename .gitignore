@@ -23,11 +23,10 @@ npm-debug.log*
 .eslintcache
 
 # Angular
-/angular.json
-/karma.conf.js
-/package-lock.json
-/tsconfig.json
-/tsconfig.spec.json
+# /angular.json
+# /package-lock.json
+# /tsconfig.json
+# /tsconfig.spec.json
 *.service.spec.ts
 *.component.spec.ts
 

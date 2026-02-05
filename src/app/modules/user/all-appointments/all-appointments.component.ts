@@ -16,14 +16,14 @@ export class AllAppointmentsComponent {
   constructor(private _sweetAlert:SweetAlertService,private _appointmentService:AppointmentService,private _route:ActivatedRoute,private _doctorService:DoctorService){}
 
   ngOnInit(){
-    this._route.paramMap.subscribe(param=>{
+    this._route?.parent.paramMap.subscribe(param=>{
       this.username=param.get('username')
     })
     this._appointmentService.views(this.username).subscribe(res=>this.myAppointments=res)
   }
 
   status(id){
-    this._appointmentService.updateStatus(id,'cancel').subscribe(res=>{
+    this._appointmentService.updateStatus(id,'CANCELLED').subscribe(res=>{
       if(res)
         this._sweetAlert.showSuccess('Success','Appointment cancelled for id : '+id)
       else 
